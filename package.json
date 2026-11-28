@@ -1,0 +1,12 @@
+{
+  "name": "hats",
+  "private": true,
+  "scripts": {
+    "dev": "sh -c 'trap \"kill 0\" EXIT; (cd backend && go run . serve) & (cd web && bun --bun run dev) & wait'",
+    "dev:backend": "cd backend && go run . serve",
+    "dev:web": "cd web && bun --bun run dev",
+    "build:backend": "cd backend && CGO_ENABLED=0 go build -o backend .",
+    "build:web": "cd web && bun --bun run build",
+    "build": "bun run build:backend && bun run build:web"
+  }
+}
